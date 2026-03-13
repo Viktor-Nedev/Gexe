@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="bg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammatik-Galaxy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <button id="sound-toggle" class="icon-btn" title="Toggle Sound">🔊</button>
+        </header>
+
+        <main id="screens">
+            <!-- Start Screen -->
+            <section class="screen active" id="start-screen">
+                <h1 class="bounce-in">Grammatik</h1>
+                <p>Добре дошли в играта за упражняване на <strong>Komparativ</strong> и
+                    <strong>Vergleichssätze</strong>!
+                </p>
+                <div class="instructions">
+                    Преминете през всички 5 нива, за да станете истински експерти по немска граматика. Успех!
+                </div>
+                <button class="btn btn-primary btn-large" id="start-btn">Start</button>
+            </section>
+
+            <!-- Level 0 -->
+            <section class="screen" id="level-0">
+                <h2>Schneller, höher, stärker!</h2>
+                <p class="subtitle">Напишете правилната форма на (Komparativ) за всяко прилагателно.</p>
+                <div class="cards-grid" id="l0-cards"></div>
+                <div class="level-actions">
+                    <button class="btn btn-secondary check-btn" data-level="0">Провери</button>
+                    <button class="btn btn-primary next-btn hidden" data-next="1">Напред</button>
+                </div>
+            </section>
+
+            <!-- Level 1 -->
+            <section class="screen" id="level-1">
+                <h2>Свържи правилно! (Als oder wie?)</h2>
+                <p class="subtitle">Кликни върху началото на изречението отляво (маркира се), а след това върху
+                    правилния му край отдясно, за да ги свържеш.</p>
+                <div class="match-container">
+                    <div class="match-column" id="l1-left"></div>
+                    <div class="match-column" id="l1-right"></div>
+                </div>
+                <div class="level-actions">
+                    <button class="btn btn-primary next-btn hidden" data-next="2">Напред</button>
+                </div>
+            </section>
+
+            <!-- Level 2 -->
+            <section class="screen" id="level-2">
+                <h2>Коя връзка печели? Wie или als?</h2>
+                <p class="subtitle">Избери правилната дума от падащото меню, за да завършиш сравнението.</p>
+                <div class="fill-in-container" id="l2-sentences"></div>
+                <div class="level-actions">
+                    <button class="btn btn-secondary check-btn" data-level="2">Провери</button>
+                    <button class="btn btn-primary next-btn hidden" data-next="3">Напред</button>
+                </div>
+            </section>
+
+            <!-- Level 3 -->
+            <section class="screen" id="level-3">
+                <h2>Избери правилната сравнителна форма!</h2>
+                <p class="subtitle">Помогни на приятелите в диалога. Кликни върху "besser" или "lieber".</p>
+                <div class="dialogue-container" id="l3-dialogues"></div>
+                <div class="level-actions">
+                    <button class="btn btn-primary next-btn hidden" data-next="4">Напред</button>
+                </div>
+            </section>
+
+            <!-- Level 4 -->
+            <section class="screen" id="level-4">
+                <h2>Не забравяй окончанията!</h2>
+                <p class="subtitle">Попълни липсващите окончания или думи за сравнение в съобщенията.</p>
+                <div class="chat-container" id="l4-chats"></div>
+                <div class="level-actions">
+                    <button class="btn btn-secondary check-btn" data-level="4">Провери</button>
+                    <button class="btn btn-primary next-btn hidden" data-next="end">Завърши</button>
+                </div>
+            </section>
+
+            <!-- End Screen -->
+            <section class="screen" id="end-screen">
+                <h1 class="bounce-in">Браво на вас!</h1>
+                <p class="subtitle">Сега ви пускаме междучасие 5 минути!</p>
+                <button class="btn btn-primary btn-large" onclick="location.reload()">Играй отново</button>
+            </section>
+        </main>
+
+        <div id="reporter" class="reporter">
+            <span class="reporter-icon"></span>
+            <span id="reporter-msg"></span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
